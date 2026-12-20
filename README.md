@@ -13,3 +13,12 @@ A Python-based ETL pipeline that parses pharmaceutical catalog HTML pages, norma
 1. Install dependencies:
    ```bash
    pip install -r requirements.txt
+```
+2. Copy `config/settings.example.ini` to `config/settings.ini` and update it with your local PostgreSQL credentials and paths.
+3. Run `sql/create_scraped_catalog_table.sql` in PostgreSQL (optional; the script also ensures the table exists).
+
+## Running the Pipeline
+```bash
+python src/scrape_pharma_catalog.py
+```
+Logs are written to `logs/web_scraper.log` and the CSV backup is saved to `output/`.
